@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Posto Florestal · Relatório</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas class="layer"></canvas><canvas class="cl"></canvas><canvas class="layer"></canvas><canvas class="layer"></canvas><canvas class="layer"></canvas>
+<div id="glass"></div><canvas id="rain"></canvas><div id="flash"></div><div id="ground"></div><div id="prog"></div>
+
+<div id="start"><div><h1>Posto <span>Florestal</span></h1><p>▶ PRESS START</p></div></div>
+
+<nav>
+  <b>POSTO·01</b>
+  <a href="#relatorio" class="on">Relatório</a>
+  <a href="#codigo">Código em C</a>
+  <a href="#sobre">Conclusão</a>
+  <span id="np"></span><button id="prev" title="Anterior">⏮</button><button id="next" title="Próxima">⏭</button><button id="mus" title="Pausar / tocar">♪ Música</button>
+</nav>
+
+<main>
+<section id="relatorio">
+  <span class="tag">Relatório completo · 2026</span>
+  <h1>Título do seu <span>Trabalho</span> aqui</h1>
+  <p class="sub">Escreva aqui um resumo curto do trabalho: tema, contexto e o que foi desenvolvido. Troque este texto pelo conteúdo real do seu relatório.</p>
+  <a class="btn" href="#codigo">Ver código compilando →</a><a class="btn o" href="#sobre">Conclusão</a>
+  <div class="grid">
+    <div class="card"><div class="ic">01</div><h3>Introdução</h3><p>Contextualização do tema, motivação e relevância do trabalho.</p></div>
+    <div class="card"><div class="ic">02</div><h3>Objetivos</h3><p>Objetivo geral e objetivos específicos que guiaram o desenvolvimento.</p></div>
+    <div class="card"><div class="ic">03</div><h3>Metodologia</h3><p>Ferramentas, linguagem C, ambiente e etapas seguidas na execução.</p></div>
+    <div class="card"><div class="ic">04</div><h3>Desenvolvimento</h3><p>Descrição detalhada da implementação, decisões e dificuldades.</p></div>
+    <div class="card"><div class="ic">05</div><h3>Resultados</h3><p>Testes realizados, saídas obtidas e análise dos dados.</p></div>
+    <div class="card"><div class="ic">06</div><h3>Referências</h3><p>Livros, artigos e documentações consultadas.</p></div>
+  </div>
+</section>
+
+<section id="codigo">
+  <span class="tag">Demonstração</span>
+  <h2>Do código ao <span>executável</span></h2>
+  <p class="sub">Acompanhe o caminho que o código C percorre até virar um programa rodando.</p>
+  <button class="btn" id="run">▶ Compilar e executar</button>
+  <div class="pipe" id="pipe"></div>
+  <div class="two">
+    <div class="win"><header><span>main.c</span><span>editável ✎</span></header><pre id="src" contenteditable spellcheck="false"></pre></div>
+    <div class="win"><header><span id="tt">terminal</span><span id="td">aguardando</span></header><pre id="term">$ pressione “Compilar e executar”</pre></div>
+  </div>
+</section>
+
+<section id="sobre">
+  <span class="tag">Fechamento</span>
+  <h2>Conclusão e <span>Resultados</span></h2>
+  <div class="stats">
+    <div class="card"><b>00</b><p>Funções</p></div>
+    <div class="card"><b>000</b><p>Linhas de código</p></div>
+    <div class="card"><b>00</b><p>Testes</p></div>
+    <div class="card"><b>100%</b><p>Objetivos atingidos</p></div>
+  </div>
+  <div class="card"><h3>Considerações finais</h3><p>Resuma aqui o que foi aprendido, os resultados alcançados e possíveis melhorias futuras. Inclua também os autores, orientador e instituição.</p></div>
+</section>
+</main>
+<footer>Clique em qualquer lugar da tela para chamar um novo Pokémon ✦</footer>
+<div id="pk"></div>
+<div style="position:fixed;left:-9999px;width:1px;height:1px"><div id="yt"></div></div>
+
+<script src="js/model.js"></script>
+<script src="js/view.js"></script>
+<script src="js/controller.js"></script>
+</body>
+</html>
