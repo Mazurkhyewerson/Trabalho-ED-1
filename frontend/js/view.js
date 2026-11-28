@@ -74,7 +74,7 @@ function addPokemon(src,x,y){if(ativos.length>=(innerWidth<700?8:16))ativos.shif
   el.onload=()=>{const nw=el.naturalWidth||36,nh=el.naturalHeight||36,k=Math.min(ESC,MAX*(innerWidth<700?.7:1)/Math.max(nw,nh));o.w=nw*k;o.h=nh*k;el.style.width=o.w+'px';el.style.height=o.h+'px';el.style.transformOrigin='50% 100%';
     o.x=Math.max(0,Math.min(x==null?Math.random()*innerWidth:x-o.w/2,innerWidth-o.w));o.y=y==null?-o.h-20:Math.max(-o.h,y-o.h/2);
     el.style.visibility='visible';ativos.push(o)};
-  el.src=src||fallback()}
+  el.onerror=()=>{if(!el.dataset.f){el.dataset.f=1;el.src=fallback()}};el.src=src||fallback()}
 let ult=performance.now();
 (function fisica(t){const dt=Math.min(2,(t-ult)/16.67),chao=innerHeight;ult=t;
   for(const o of ativos){

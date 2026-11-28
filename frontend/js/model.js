@@ -31,6 +31,8 @@ const getCode=()=>CODE,setCode=t=>{CODE=t;ST[0][3]=t};
 const etapas=()=>ST.map(([icone,nome,cmd,saida])=>({icone,nome,cmd,saida}));
 async function loadRemoteCode(){try{const r=await api('/api/code');if(r.code){setCode(r.code);return r.code}}catch(e){}return null}
 const track=d=>{idx=(idx+d+videos.length)%videos.length;return videos[idx]};
-async function sprite(){try{return(await api('/api/pokemon')).sprite}catch(e){return null}}
+async function sprite(){try{return(await api('/api/pokemon')).sprite}catch(e){}
+  /* sem backend (ex.: GitHub Pages): monta direto o link do sprite animado, sem consultar API */
+  return'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/'+(1+Math.random()*649|0)+'.gif'}
 return{init,get volume(){return volume},etapas,getCode,setCode,real,loadRemoteCode,track,sprite};
 })();
