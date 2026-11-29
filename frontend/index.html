@@ -15,58 +15,90 @@
 
 <nav>
   <b>POSTO·01</b>
-  <a href="#relatorio" class="on">Relatório</a>
-  <a href="#codigo">Código em C</a>
-  <a href="#sobre">Conclusão</a>
+  <a href="#codigo" class="on">Código</a>
+  <a href="#relatorio">Relatório</a>
+  <a href="#conclusao">Conclusão</a>
   <span id="np"></span><button id="prev" title="Anterior">⏮</button><button id="next" title="Próxima">⏭</button><button id="mus" title="Pausar / tocar">♪ Música</button>
 </nav>
 
 <main>
-<section id="relatorio">
-  <span class="tag">Relatório completo · 2026</span>
-  <h1>Título do seu <span>Trabalho</span> aqui</h1>
-  <p class="sub">Escreva aqui um resumo curto do trabalho: tema, contexto e o que foi desenvolvido. Troque este texto pelo conteúdo real do seu relatório.</p>
-  <a class="btn" href="#codigo">Ver código compilando →</a><a class="btn o" href="#sobre">Conclusão</a>
-  <div class="grid">
-    <div class="card"><div class="ic">01</div><h3>Introdução</h3><p>Contextualização do tema, motivação e relevância do trabalho.</p></div>
-    <div class="card"><div class="ic">02</div><h3>Objetivos</h3><p>Objetivo geral e objetivos específicos que guiaram o desenvolvimento.</p></div>
-    <div class="card"><div class="ic">03</div><h3>Metodologia</h3><p>Ferramentas, linguagem C, ambiente e etapas seguidas na execução.</p></div>
-    <div class="card"><div class="ic">04</div><h3>Desenvolvimento</h3><p>Descrição detalhada da implementação, decisões e dificuldades.</p></div>
-    <div class="card"><div class="ic">05</div><h3>Resultados</h3><p>Testes realizados, saídas obtidas e análise dos dados.</p></div>
-    <div class="card"><div class="ic">06</div><h3>Referências</h3><p>Livros, artigos e documentações consultadas.</p></div>
-  </div>
-</section>
-
 <section id="codigo">
-  <span class="tag">Demonstração</span>
-  <h2>Do código ao <span>executável</span></h2>
-  <p class="sub">Acompanhe o caminho que o código C percorre até virar um programa rodando.</p>
-  <button class="btn" id="run">▶ Compilar e executar</button>
+  <span class="tag">Estrutura de Dados I · Prática do 2º bimestre</span>
+  <h1>Algoritmos de <span>Ordenação</span></h1>
+  <p class="sub">Selection sort, insertion sort e bubble sort implementados em C e comparados pelo tempo de execução em vetores de 100 a 1.000.000 de elementos.</p>
+  <a class="btn" href="#compilar">Ver compilando ↓</a><a class="btn o" href="#relatorio">Ir ao relatório</a>
+  <div class="win mt"><header><span id="fn">main.c</span><span>código-fonte · 5 arquivos</span></header><div id="abas" class="abas"></div><pre id="src" class="code">Carregando…</pre></div>
+
+  <h2 id="compilar" class="h2s">Compilando na <span>floresta</span></h2>
+  <p class="sub">Cada vagalume é um pedaço do código. Eles saem das árvores (os arquivos), acendem as lanternas de cada etapa do gcc e, no fim, chocam o ovo: o executável nasce como um Pokémon.</p>
+  <button class="btn" id="run">▶ Compilar e executar</button><code id="cmd" class="cmd">$ gcc main.c -o ordenacao</code>
+  <div class="card vizc"><canvas id="viz"></canvas></div>
   <div class="pipe" id="pipe"></div>
-  <div class="two">
-    <div class="win"><header><span>main.c</span><span>editável ✎</span></header><pre id="src" contenteditable spellcheck="false"></pre></div>
-    <div class="win"><header><span id="tt">terminal</span><span id="td">aguardando</span></header><pre id="term">$ pressione “Compilar e executar”</pre></div>
-  </div>
+  <div class="win"><header><span id="tt">terminal</span><span id="td">aguardando</span></header><pre id="term">$ pressione “Compilar e executar”</pre></div>
 </section>
 
-<section id="sobre">
+<section id="relatorio" class="rep">
+  <span class="tag">Relatório</span>
+  <h2>Análise de <span>desempenho</span></h2>
+  <div class="card"><h3>1. Introdução</h3>
+    <p>O problema é ordenar vetores de inteiros com três algoritmos clássicos e descobrir, na prática, qual deles é mais rápido em cada situação. O programa recebe o tipo do vetor (aleatório, crescente ou decrescente) e o tamanho, gera os dados, ordena a mesma sequência com <b>selection</b>, <b>insertion</b> e <b>bubble sort</b> e mostra o nome de cada algoritmo com o tempo gasto em milissegundos. Um modo de benchmark roda todos os tamanhos exigidos (100 a 1.000.000), repete os testes mais curtos para tirar médias e grava um arquivo <code>resultados.json</code>, que alimenta os gráficos desta página.</p></div>
+  <div class="card"><h3>2. Implementação</h3>
+    <p>O código foi dividido em módulos. Todos os algoritmos ficam no mesmo arquivo <code>sort.h</code>, como pede o enunciado.</p>
+    <pre class="tree">codigo/
+├── main.c        menu interativo, argumentos de linha de comando
+├── sort.h        selection_sort, insertion_sort, bubble_sort + tabela ALGORITMOS
+├── vetor.h       criar_vetor, preencher (3 tipos), copiar, esta_ordenado
+├── tempo.h       agora_ms(): cronômetro de alta resolução (Windows/Linux)
+└── benchmark.h   cronometrar, executar_teste, executar_benchmark</pre>
+    <p><b>Estrutura de dados:</b> vetor dinâmico de <code>int</code> alocado com <code>malloc</code>. Para cada teste existem dois vetores: o <b>backup</b> (dados originais, nunca ordenados) e o <b>de trabalho</b>, restaurado a partir do backup antes de cada algoritmo. Assim os três ordenam exatamente os mesmos dados.</p>
+    <div class="dg"><b>backup</b><span>v[0]</span><span>v[1]</span><span>v[2]</span><i>…</i><span>v[n-1]</span></div>
+    <div class="dg"><b>copiar() ↓</b><i>memcpy(trabalho, backup, n·4 bytes)</i></div>
+    <div class="dg"><b>trabalho</b><span>v[0]</span><span>v[1]</span><span>v[2]</span><i>…</i><span>v[n-1]</span><i>→ ordenado in-place</i></div>
+    <p><b>Entrada e saída:</b> pelo menu (tipo e tamanho) ou por argumentos, como <code>./ordenacao aleatorio 10000</code>. A saída mostra o nome do algoritmo e o tempo em ms. <b>Decisões:</b> (1) o tempo é medido só na chamada da função de ordenação, do início ao término; (2) a conferência <code>esta_ordenado()</code> fica fora da medição; (3) os valores aleatórios vão de 0 a 999.999, combinando duas chamadas de <code>rand()</code> (no Windows ele devolve só 15 bits); (4) o bubble sort usa parada antecipada; (5) a cada repetição de um teste aleatório é gerado um vetor novo; (6) repetições: 10 para n ≤ 1.000, 3 para n = 10.000 e 1 para tamanhos maiores.</p></div>
+  <div class="card"><h3>3. Estudo de complexidade</h3>
+    <div class="tw"><table class="t"><thead><tr><th>Algoritmo</th><th>Melhor caso</th><th>Caso médio</th><th>Pior caso</th><th>Espaço extra</th></tr></thead><tbody>
+      <tr><td>selection sort</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td></tr>
+      <tr><td>insertion sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td></tr>
+      <tr><td>bubble sort (com parada)</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td></tr></tbody></table></div>
+    <p>O <b>selection sort</b> faz sempre cerca de n²/2 comparações, mesmo com o vetor ordenado, e no máximo n−1 trocas. O <b>insertion sort</b> é adaptativo: no vetor crescente cada elemento é comparado uma só vez (O(n)); no decrescente cada um percorre toda a parte já ordenada (pior caso). O <b>bubble sort</b> com parada antecipada termina em uma passada se não houver trocas (O(n)), mas no decrescente faz cerca de n²/2 trocas. No <b>programa como um todo</b>, gerar, copiar e conferir o vetor custam O(n) cada, e a ordenação domina: O(n²) no pior caso.</p></div>
+  <div class="card"><h3>4. Testes executados</h3>
+    <p class="nota">Ambiente do teste: <b>[preencha: processador, memória RAM, sistema operacional e versão do gcc da máquina usada]</b>. Compilado com <code>gcc main.c -o ordenacao</code> (sem otimização). Tempos em milissegundos; as linhas com * são <b>estimativas</b> (extrapolação de O(n²) ou O(n) a partir do tamanho anterior), porque medir 1.000.000 de elementos em algoritmos quadráticos leva dezenas de minutos. Para medir de verdade, rode <code>./ordenacao --benchmark 1000000</code> e substitua o <code>resultados.json</code>.</p>
+    <h3 class="sub3">Vetor aleatório</h3><div class="cht"><canvas id="g-aleatorio"></canvas></div><div class="tw" id="t-aleatorio"></div>
+    <h3 class="sub3">Vetor crescente</h3><div class="cht"><canvas id="g-crescente"></canvas></div><div class="tw" id="t-crescente"></div>
+    <h3 class="sub3">Vetor decrescente</h3><div class="cht"><canvas id="g-decrescente"></canvas></div><div class="tw" id="t-decrescente"></div>
+    <h3 class="sub3">Comparação por tipo de vetor</h3><div class="cht"><canvas id="g-barras"></canvas></div></div>
+  <div class="card"><h3>Análise dos resultados</h3><ul id="analise"></ul>
+    <p>Os gráficos usam escala logarítmica nos dois eixos, onde uma reta com inclinação 2 indica crescimento quadrático. O <b>selection sort</b> tem tempos parecidos nos três tipos de vetor, porque o número de comparações não depende da ordem dos dados. O <b>insertion sort</b> e o <b>bubble sort</b> “aproveitam” o vetor crescente (quase instantâneos), mas no decrescente chegam ao pior caso. No vetor aleatório, o bubble sort costuma ser o mais lento por causa das muitas trocas, e o insertion sort o mais rápido dos três.</p></div>
+</section>
+
+<section id="conclusao" class="rep">
   <span class="tag">Fechamento</span>
-  <h2>Conclusão e <span>Resultados</span></h2>
-  <div class="stats">
-    <div class="card"><b>00</b><p>Funções</p></div>
-    <div class="card"><b>000</b><p>Linhas de código</p></div>
-    <div class="card"><b>00</b><p>Testes</p></div>
-    <div class="card"><b>100%</b><p>Objetivos atingidos</p></div>
-  </div>
-  <div class="card"><h3>Considerações finais</h3><p>Resuma aqui o que foi aprendido, os resultados alcançados e possíveis melhorias futuras. Inclua também os autores, orientador e instituição.</p></div>
+  <h2>Conclusão e <span>Bibliografia</span></h2>
+  <div class="card"><h3>Conclusão</h3>
+    <p>Os resultados confirmaram a teoria: os três algoritmos têm crescimento quadrático e ficam inviáveis para vetores grandes, e o melhor deles depende dos dados. Para dados já quase ordenados, o insertion sort é a escolha natural; o selection sort é previsível, mas nunca aproveita a ordem; e o bubble sort só vale a pena como exercício didático. Medir o tempo na prática também mostrou o impacto de detalhes como a precisão do cronômetro, o uso de cópias de backup para comparar de forma justa e a geração de números aleatórios.</p>
+    <h3 class="sub3">Principais dificuldades</h3>
+    <ul><li>Medir o tempo com precisão em sistemas diferentes (<code>QueryPerformanceCounter</code> no Windows, <code>clock_gettime</code> no Linux).</li>
+    <li>Gerar números aleatórios grandes, já que <code>rand()</code> pode devolver só 15 bits.</li>
+    <li>Garantir condições iguais para os três algoritmos (backup e restauração do vetor).</li>
+    <li>O tempo de espera dos testes com 100.000 e 1.000.000 de elementos.</li></ul>
+    <p class="nota">Edite esta lista com as dificuldades reais do seu grupo. Integrantes: <b>[nomes do grupo]</b>.</p></div>
+  <div class="card"><h3>Bibliografia</h3><ul>
+    <li>CORMEN, T. H. et al. <i>Algoritmos: teoria e prática</i>. Elsevier.</li>
+    <li>ZIVIANI, N. <i>Projeto de algoritmos com implementações em Pascal e C</i>. Cengage Learning.</li>
+    <li>KERNIGHAN, B. W.; RITCHIE, D. M. <i>C: a linguagem de programação padrão ANSI</i>. Campus.</li>
+    <li>Linux man-pages: <i>clock_gettime(2)</i>. man7.org.</li>
+    <li>Microsoft Learn: <i>QueryPerformanceCounter</i>. learn.microsoft.com.</li></ul></div>
 </section>
 </main>
 <footer>Clique em qualquer lugar da tela para chamar um novo Pokémon ✦</footer>
 <div id="pk"></div>
 <div style="position:fixed;left:-9999px;width:1px;height:1px"><div id="yt"></div></div>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="js/model.js"></script>
 <script src="js/view.js"></script>
+<script src="js/view-compilacao.js"></script>
+<script src="js/view-relatorio.js"></script>
 <script src="js/controller.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 /* CONTROLLER: liga eventos do usuário ao Model e à View */
 (()=>{
-const {Model:M,View:V}=App,$=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const {Model:M,View:V,Viz:VZ,ViewRelatorio:VR}=App,$=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let yt,on=false,want=false,busy=false;const pronto=M.init();
 /* --- música (player do YouTube) --- */
 document.head.append(Object.assign(document.createElement('script'),{src:'https://www.youtube.com/iframe_api'}));
@@ -10,17 +10,20 @@ function go(d){if(!yt||!yt.loadVideoById)return;yt.loadVideoById(M.track(d));yt.
 $('#start').onclick=()=>{V.fecharInicio();want=on=true;if(yt&&yt.playVideo){yt.setVolume(M.volume);yt.playVideo()}};
 $('#mus').onclick=()=>{if(!yt||!yt.playVideo)return;on?yt.pauseVideo():yt.playVideo();on=!on;V.botaoMusica(on)};
 $('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
-/* --- compilação --- */
-async function compilar(){if(busy)return;busy=true;M.setCode(V.lerCodigo());V.status('chamando o gcc…');await M.real().catch(()=>{});
-  const E=M.etapas();V.resetEtapas();
-  for(let i=0;i<E.length;i++){V.marcarEtapa(i,'on');V.titulo(E[i].cmd);await V.digitar(E[i].saida);await sleep(500);V.marcarEtapa(i,'ok')}
+/* --- compilação (animação na floresta) --- */
+async function compilar(){if(busy)return;busy=true;const E=M.etapas();V.resetEtapas();VZ.reset();V.status('compilando…');
+  for(let i=0;i<E.length;i++){V.marcarEtapa(i,'on');VZ.ir(i);V.titulo(E[i].cmd);await V.digitar(E[i].saida);await sleep(1100);V.marcarEtapa(i,'ok')}
   V.status('concluído ✔');busy=false}
 $('#run').onclick=compilar;
 /* --- pokémon --- */
 async function chamar(x,y){V.addPokemon(await M.sprite(),x,y)}
 document.addEventListener('click',e=>{if(!e.target.closest('button,a,nav,#start'))chamar(e.clientX,e.clientY)});
 /* --- inicialização --- */
-V.iniciarFundo();V.efeitos();V.menuAtivo();V.desenharPipeline(M.etapas());V.mostrarCodigo(M.getCode());
-M.loadRemoteCode().then(t=>t&&V.mostrarCodigo(t));
+V.iniciarFundo();V.efeitos();V.menuAtivo();
+M.carregar().then(()=>{
+  V.abas(M.ARQUIVOS,n=>V.mostrarCodigo(n,M.fonte(n)));V.mostrarCodigo('main.c',M.fonte('main.c'));
+  V.comando(M.comando());V.desenharPipeline(M.etapas());VZ.iniciar();
+  VR.tabelas(M);VR.graficos(M);VR.analise(M);
+}).catch(()=>V.status('abra pelo servidor (npm start) para carregar os arquivos'));
 for(let i=0;i<3;i++)setTimeout(()=>chamar(),i*700);
 })();

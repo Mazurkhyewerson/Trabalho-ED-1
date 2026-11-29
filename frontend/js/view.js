@@ -58,9 +58,15 @@ function lens(d,k){const w=d.r,h=d.r*1.3,sx=comp.width/rc.width,sy=comp.height/r
     rx.fillStyle='rgba(255,255,255,.6)';rx.beginPath();rx.arc(d.x-d.r*.35,d.y-d.r*.55,Math.max(.6,d.r*.16),0,7);rx.fill()}
   rx.globalAlpha=1;requestAnimationFrame(loop)})();
 }
-function menuAtivo(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+e.target.id))}),{threshold:.4});document.querySelectorAll('section').forEach(s=>io.observe(s))}
+function menuAtivo(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});document.querySelectorAll('section').forEach(s=>io.observe(s))}
 const desenharPipeline=E=>{$('#pipe').innerHTML=E.map(e=>`<div class="st"><i>${e.icone}</i>${e.nome}</div>`).join('')};
-const mostrarCodigo=t=>{$('#src').textContent=t},lerCodigo=()=>$('#src').textContent;
+const RX=/(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:\\.|[^"\\\n])*")|(#\s*\w+)|\b(int|void|static|const|char|double|unsigned|struct|typedef|enum|for|while|do|if|else|break|continue|return|sizeof|switch|case|define)\b|\b(\d+)\b/g;
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const colorir=t=>esc(t).replace(RX,(m,c,s,p,k)=>`<span class="${c?'c1':s?'s':p?'p':k?'k':'n'}">${m}</span>`);
+const mostrarCodigo=(nome,t)=>{$('#src').innerHTML=colorir(t);$('#fn').textContent=nome;$('#src').scrollTop=0};
+function abas(lista,fn){const box=$('#abas');box.innerHTML=lista.map(n=>`<button>${n}</button>`).join('');
+  const bs=[...box.children];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.toggle('on',x==b));fn(b.textContent)});bs[0].classList.add('on')}
+const comando=t=>{$('#cmd').textContent='$ '+t};
 const resetEtapas=()=>document.querySelectorAll('.st').forEach(n=>n.className='st');
 const marcarEtapa=(i,est)=>{document.querySelectorAll('.st')[i].className='st '+est};
 const status=t=>{$('#td').textContent=t},titulo=t=>{$('#tt').textContent=t};
@@ -93,5 +99,5 @@ function efeitos(){
   document.querySelectorAll('.tag,h1,h2,.sub,.card,.pipe,.win').forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i%6)*.08+'s');io.observe(el)});
   document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
   const fl=()=>{const f=$('#flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');setTimeout(fl,12000+Math.random()*20000)};setTimeout(fl,6000)}
-return{efeitos,iniciarFundo,menuAtivo,desenharPipeline,mostrarCodigo,lerCodigo,resetEtapas,marcarEtapa,status,titulo,digitar,addPokemon,nomeFaixa,botaoMusica,fecharInicio};
+return{efeitos,iniciarFundo,menuAtivo,desenharPipeline,mostrarCodigo,abas,comando,resetEtapas,marcarEtapa,status,titulo,digitar,addPokemon,nomeFaixa,botaoMusica,fecharInicio};
 })();

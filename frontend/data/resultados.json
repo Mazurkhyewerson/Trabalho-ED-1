@@ -1,0 +1,326 @@
+[
+ {
+  "algoritmo": "selection sort",
+  "tipo": "aleatorio",
+  "n": 100,
+  "ms": 0.0112,
+  "repeticoes": 10
+ },
+ {
+  "algoritmo": "insertion sort",
+  "tipo": "aleatorio",
+  "n": 100,
+  "ms": 0.0037,
+  "repeticoes": 10
+ },
+ {
+  "algoritmo": "bubble sort",
+  "tipo": "aleatorio",
+  "n": 100,
+  "ms": 0.0197,
+  "repeticoes": 10
+ },
+ {
+  "algoritmo": "selection sort",
+  "tipo": "aleatorio",
+  "n": 1000,
+  "ms": 0.4879,
+  "repeticoes": 10
+ },
+ {
+  "algoritmo": "insertion sort",
+  "tipo": "aleatorio",
+  "n": 1000,
+  "ms": 0.3021,
+  "repeticoes": 10
+ },
+ {
+  "algoritmo": "bubble sort",
+  "tipo": "aleatorio",
+  "n": 1000,
+  "ms": 1.2771,
+  "repeticoes": 10
+ },
+ {
+  "algoritmo": "selection sort",
+  "tipo": "aleatorio",
+  "n": 10000,
+  "ms": 43.1066,
+  "repeticoes": 3
+ },
+ {
+  "algoritmo": "insertion sort",
+  "tipo": "aleatorio",
+  "n": 10000,
+  "ms": 27.5194,
+  "repeticoes": 3
+ },
+ {
+  "algoritmo": "bubble sort",
+  "tipo": "aleatorio",
+  "n": 10000,
+  "ms": 124.8946,
+  "repeticoes": 3
+ },
+ {
+  "algoritmo": "selection sort",
+  "tipo": "aleatorio",
+  "n": 100000,
+  "ms": 4174.1573,
+  "repeticoes": 1
+ },
+ {
+  "algoritmo": "insertion sort",
+  "tipo": "aleatorio",
+  "n": 100000,
+  "ms": 2780.715,
+  "repeticoes": 1
+ },
+ {
+  "algoritmo": "bubble sort",
+  "tipo": "aleatorio",
+  "n": 100000,
+  "ms": 19570.2068,
+  "repeticoes": 1
+ },
+ {
+  "algoritmo": "selection sort",
+  "tipo": "crescente",
+  "n": 100,
+  "ms": 0.007,
+  "repeticoes": 10
+ },
+ {
+  "algoritmo": "insertion sort",
+  "tipo": "crescente",
+  "n": 100,
+  "ms": 0.0002,
+  "repeticoes": 10
+ },
+ {
+  "algoritmo": "bubble sort",
+  "tipo": "crescente",
+  "n": 100,
+  "ms": 0.0001,
+  "repeticoes": 10
+ },
+ {
+  "algoritmo": "selection sort",
+  "tipo": "crescente",
+  "n": 1000,
+  "ms": 0.4289,
+  "repeticoes": 10
+ },
+ {
+  "algoritmo": "insertion sort",
+  "tipo": "crescente",
+  "n": 1000,
+  "ms": 0.0019,
+  "repeticoes": 10
+ },
+ {
+  "algoritmo": "bubble sort",
+  "tipo": "crescente",
+  "n": 1000,
+  "ms": 0.001,
+  "repeticoes": 10
+ },
+ {
+  "algoritmo": "selection sort",
+  "tipo": "crescente",
+  "n": 10000,
+  "ms": 41.818,
+  "repeticoes": 3
+ },
+ {
+  "algoritmo": "insertion sort",
+  "tipo": "crescente",
+  "n": 10000,
+  "ms": 0.0155,
+  "repeticoes": 3
+ },
+ {
+  "algoritmo": "bubble sort",
+  "tipo": "crescente",
+  "n": 10000,
+  "ms": 0.0089,
+  "repeticoes": 3
+ },
+ {
+  "algoritmo": "selection sort",
+  "tipo": "crescente",
+  "n": 100000,
+  "ms": 4370.4689,
+  "repeticoes": 1
+ },
+ {
+  "algoritmo": "insertion sort",
+  "tipo": "crescente",
+  "n": 100000,
+  "ms": 0.1712,
+  "repeticoes": 1
+ },
+ {
+  "algoritmo": "bubble sort",
+  "tipo": "crescente",
+  "n": 100000,
+  "ms": 0.0893,
+  "repeticoes": 1
+ },
+ {
+  "algoritmo": "selection sort",
+  "tipo": "decrescente",
+  "n": 100,
+  "ms": 0.0057,
+  "repeticoes": 10
+ },
+ {
+  "algoritmo": "insertion sort",
+  "tipo": "decrescente",
+  "n": 100,
+  "ms": 0.0057,
+  "repeticoes": 10
+ },
+ {
+  "algoritmo": "bubble sort",
+  "tipo": "decrescente",
+  "n": 100,
+  "ms": 0.0126,
+  "repeticoes": 10
+ },
+ {
+  "algoritmo": "selection sort",
+  "tipo": "decrescente",
+  "n": 1000,
+  "ms": 0.4477,
+  "repeticoes": 10
+ },
+ {
+  "algoritmo": "insertion sort",
+  "tipo": "decrescente",
+  "n": 1000,
+  "ms": 0.5761,
+  "repeticoes": 10
+ },
+ {
+  "algoritmo": "bubble sort",
+  "tipo": "decrescente",
+  "n": 1000,
+  "ms": 1.2064,
+  "repeticoes": 10
+ },
+ {
+  "algoritmo": "selection sort",
+  "tipo": "decrescente",
+  "n": 10000,
+  "ms": 47.8081,
+  "repeticoes": 3
+ },
+ {
+  "algoritmo": "insertion sort",
+  "tipo": "decrescente",
+  "n": 10000,
+  "ms": 56.5864,
+  "repeticoes": 3
+ },
+ {
+  "algoritmo": "bubble sort",
+  "tipo": "decrescente",
+  "n": 10000,
+  "ms": 133.0103,
+  "repeticoes": 3
+ },
+ {
+  "algoritmo": "selection sort",
+  "tipo": "decrescente",
+  "n": 100000,
+  "ms": 4354.3363,
+  "repeticoes": 1
+ },
+ {
+  "algoritmo": "insertion sort",
+  "tipo": "decrescente",
+  "n": 100000,
+  "ms": 5508.121,
+  "repeticoes": 1
+ },
+ {
+  "algoritmo": "bubble sort",
+  "tipo": "decrescente",
+  "n": 100000,
+  "ms": 11977.3374,
+  "repeticoes": 1
+ },
+ {
+  "algoritmo": "selection sort",
+  "tipo": "aleatorio",
+  "n": 1000000,
+  "ms": 417415.73,
+  "repeticoes": 0,
+  "estimado": true
+ },
+ {
+  "algoritmo": "insertion sort",
+  "tipo": "aleatorio",
+  "n": 1000000,
+  "ms": 278071.5,
+  "repeticoes": 0,
+  "estimado": true
+ },
+ {
+  "algoritmo": "bubble sort",
+  "tipo": "aleatorio",
+  "n": 1000000,
+  "ms": 1957020.68,
+  "repeticoes": 0,
+  "estimado": true
+ },
+ {
+  "algoritmo": "selection sort",
+  "tipo": "crescente",
+  "n": 1000000,
+  "ms": 437046.89,
+  "repeticoes": 0,
+  "estimado": true
+ },
+ {
+  "algoritmo": "insertion sort",
+  "tipo": "crescente",
+  "n": 1000000,
+  "ms": 1.712,
+  "repeticoes": 0,
+  "estimado": true
+ },
+ {
+  "algoritmo": "bubble sort",
+  "tipo": "crescente",
+  "n": 1000000,
+  "ms": 0.893,
+  "repeticoes": 0,
+  "estimado": true
+ },
+ {
+  "algoritmo": "selection sort",
+  "tipo": "decrescente",
+  "n": 1000000,
+  "ms": 435433.63,
+  "repeticoes": 0,
+  "estimado": true
+ },
+ {
+  "algoritmo": "insertion sort",
+  "tipo": "decrescente",
+  "n": 1000000,
+  "ms": 550812.1,
+  "repeticoes": 0,
+  "estimado": true
+ },
+ {
+  "algoritmo": "bubble sort",
+  "tipo": "decrescente",
+  "n": 1000000,
+  "ms": 1197733.74,
+  "repeticoes": 0,
+  "estimado": true
+ }
+]
