@@ -54,7 +54,7 @@ static void bubble_sort(int *v, int n) {
                 trocou = 1;
             }
         }
-        if (!trocou) break;                     /* nenhuma troca: já ordenado */
+        if (!trocou) break;                     /* já ordenado */
     }
 }
 

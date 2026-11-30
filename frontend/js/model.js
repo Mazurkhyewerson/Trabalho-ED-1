@@ -20,14 +20,15 @@ const maiorReal=t=>Math.max(...dados.filter(d=>d.tipo==t&&!d.estimado).map(d=>d.
 /* frases de análise geradas a partir dos números medidos (mudam sozinhas se você trocar o resultados.json) */
 function analise(){const out=[];
   TIPOS.forEach(([k,nome])=>{const N=maiorReal(k),r=ALGS.map(a=>({a,ms:(serie(k,a).find(d=>d.n==N)||{}).ms})).filter(x=>x.ms!=null).sort((x,y)=>x.ms-y.ms);
-    if(r.length==3)out.push(`<b>Vetor ${nome.toLowerCase()}</b> (n = ${N.toLocaleString('pt-BR')}): o mais rápido foi o ${r[0].a} (${fmt(r[0].ms)} ms) e o mais lento o ${r[2].a} (${fmt(r[2].ms)} ms), cerca de ${(r[2].ms/r[0].ms).toLocaleString('pt-BR',{maximumFractionDigits:1})}× mais lento.`)});
+    if(r.length==3)out.push(`<b>Vetor ${nome.toLowerCase()}</b> (n = ${N.toLocaleString('pt-BR')}): o mais rápido foi o ${r[0].a} (${fmt(r[0].ms)} ms) e o mais lento o ${r[2].a} (${fmt(r[2].ms)} ms), cerca de ${(r[2].ms/r[0].ms).toLocaleString('pt-BR',{maximumFractionDigits:r[2].ms/r[0].ms>=100?0:1})}× mais lento.`)});
   const s=serie('aleatorio','selection sort').filter(d=>!d.estimado),a=s.find(d=>d.n==10000),b=s.find(d=>d.n==100000);
   if(a&&b)out.push(`<b>Crescimento quadrático:</b> no selection sort com vetor aleatório, multiplicar n por 10 (10.000 → 100.000) multiplicou o tempo por ${(b.ms/a.ms).toLocaleString('pt-BR',{maximumFractionDigits:0})}, coerente com o crescimento quadrático, em que o esperado seria cerca de 100×.`);
   return out}
 const setVolume=v=>{volume=v};
 const tempo=(t,a,n)=>serie(t,a).find(d=>d.n==n);
+const temEstimativa=()=>dados.some(d=>d.estimado);
 const track=d=>{idx=(idx+d+videos.length)%videos.length;return videos[idx]};
 async function sprite(){try{return(await api('/api/pokemon')).sprite}catch(e){}
   return'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/'+(1+Math.random()*649|0)+'.gif'}
-return{init,setVolume,tempo,get volume(){return volume},carregar,ARQUIVOS,ALGS,TIPOS,fonte:n=>fontes[n],arquivos:()=>comp.files,etapas:()=>comp.etapas,comando:()=>comp.comando,serie,tamanhos,maiorReal,fmt,analise,track,sprite};
+return{init,setVolume,tempo,temEstimativa,get volume(){return volume},carregar,ARQUIVOS,ALGS,TIPOS,fonte:n=>fontes[n],arquivos:()=>comp.files,etapas:()=>comp.etapas,comando:()=>comp.comando,serie,tamanhos,maiorReal,fmt,analise,track,sprite};
 })();

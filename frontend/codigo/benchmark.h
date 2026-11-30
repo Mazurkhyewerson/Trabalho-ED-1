@@ -8,13 +8,13 @@
 #include "sort.h"
 #include "tempo.h"
 
-/* Tamanhos solicitados no trabalho */
+/* O Tamanhos definido conforme pedido */
 #define NUM_TAMANHOS 5
 static const int TAMANHOS[NUM_TAMANHOS] = { 100, 1000, 10000, 100000, 1000000 };
 
 /* Cronometra UMA ordenação. Restaura o vetor a partir do backup (para que todos os
  * algoritmos ordenem exatamente os mesmos dados) e mede apenas a chamada da função,
- * do início ao término, assim como solicitado no trabalho. */
+ * do início ao término */
 static double cronometrar(FuncaoOrdenacao ordenar, const int *backup, int *trabalho, int n) {
     copiar(trabalho, backup, n);                /* restaura o vetor original */
     double inicio = agora_ms();
@@ -27,7 +27,7 @@ static double cronometrar(FuncaoOrdenacao ordenar, const int *backup, int *traba
     return fim - inicio;
 }
 
-/* Teste único: gera o vetor, guarda o backup e roda os 3 algoritmos mostrando o tempo */
+/* gera o vetor, guarda o backup e roda os 3 algoritmos mostrando o tempo */
 static void executar_teste(TipoVetor tipo, int n) {
     if (n < 1 || n > TAMANHO_MAXIMO) {          /* recusa tamanhos fora do limite */
         printf("Tamanho invalido: use de 1 ate %d elementos.\n", TAMANHO_MAXIMO);

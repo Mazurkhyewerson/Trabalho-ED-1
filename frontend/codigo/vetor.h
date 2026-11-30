@@ -8,13 +8,13 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* Maior vetor aceito pelo programa: 1 milhão de elementos, assim como solicitado no trabalho */
+/* Maior vetor aceito pelo programa em 1 milhão de elementos */
 #define TAMANHO_MAXIMO 1000000
 
 /* Os três tipos de vetor pedidos no trabalho */
 typedef enum { ALEATORIO = 1, CRESCENTE = 2, DECRESCENTE = 3 } TipoVetor;
 
-/* Nome do tipo (sem acento, para não quebrar no terminal do Windows) */
+/* Nome do tipo */
 static const char *nome_tipo(TipoVetor t) {
     return t == ALEATORIO ? "aleatorio" : (t == CRESCENTE ? "crescente" : "decrescente");
 }
