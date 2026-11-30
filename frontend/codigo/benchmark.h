@@ -51,9 +51,19 @@ static int repeticoes(int n) {
     return n <= 1000 ? 10 : (n <= 10000 ? 3 : 1);
 }
 
-/* Benchmark completo: 3 tipos x tamanhos (até max_n) x 3 algoritmos.
+/* Em 1.000.000 de elementos os algoritmos O(n²) levam HORAS. Por isso, a menos que se use
+ * a opção --completo, esse tamanho é ESTIMADO a partir do tamanho anterior: n 10x maior
+ * => cerca de 100x mais tempo. Devolve o fator da estimativa (0 = medir de verdade).
+ * Insertion e bubble no vetor crescente são O(n) e rápidos: esses sempre são medidos. */
+static int fator_estimativa(int tipo, int algoritmo, int n, int completo, double anterior) {
+    if (completo || n < TAMANHO_MAXIMO || anterior <= 0) return 0;
+    if (tipo == CRESCENTE && algoritmo != 0) return 0;   /* algoritmo 0 = selection sort */
+    return 100;
+}
+
+/* Benchmark: 3 tipos x tamanhos (até max_n) x 3 algoritmos.
  * Grava as médias em um arquivo JSON, que o site usa para desenhar os gráficos. */
-static void executar_benchmark(int max_n, const char *arquivo) {
+static void executar_benchmark(int max_n, const char *arquivo, int completo) {
     if (max_n > TAMANHO_MAXIMO) max_n = TAMANHO_MAXIMO;   /* nunca passa de 1.000.000 */
     FILE *f = fopen(arquivo, "w");
     if (f == NULL) { perror("Nao foi possivel criar o arquivo"); return; }
@@ -61,23 +71,31 @@ static void executar_benchmark(int max_n, const char *arquivo) {
     int primeiro = 1;
 
     for (int t = ALEATORIO; t <= DECRESCENTE; t++) {
+        double anterior[NUM_ALGORITMOS] = { 0 };      /* média do tamanho anterior (base da estimativa) */
         for (int i = 0; i < NUM_TAMANHOS; i++) {
             int n = TAMANHOS[i], reps = repeticoes(n);
             if (n > max_n) continue;
+
+            int fator[NUM_ALGORITMOS];
+            for (int a = 0; a < NUM_ALGORITMOS; a++)
+                fator[a] = fator_estimativa(t, a, n, completo, anterior[a]);
 
             int *backup = criar_vetor(n), *trabalho = criar_vetor(n);
             double soma[NUM_ALGORITMOS] = { 0 };
             for (int r = 0; r < reps; r++) {
                 preencher(backup, n, (TipoVetor)t);   /* novo vetor aleatório a cada repetição */
                 for (int a = 0; a < NUM_ALGORITMOS; a++)
-                    soma[a] += cronometrar(ALGORITMOS[a].funcao, backup, trabalho, n);
+                    if (!fator[a])                    /* só mede o que não foi marcado como estimado */
+                        soma[a] += cronometrar(ALGORITMOS[a].funcao, backup, trabalho, n);
             }
             for (int a = 0; a < NUM_ALGORITMOS; a++) {
-                double media = soma[a] / reps;
-                printf("%-10s n=%-8d %-16s %14.3f ms (media de %d)\n",
-                       nome_tipo((TipoVetor)t), n, ALGORITMOS[a].nome, media, reps);
-                fprintf(f, "%s  {\"algoritmo\":\"%s\",\"tipo\":\"%s\",\"n\":%d,\"ms\":%.4f,\"repeticoes\":%d}",
-                        primeiro ? "" : ",\n", ALGORITMOS[a].nome, nome_tipo((TipoVetor)t), n, media, reps);
+                double media = fator[a] ? anterior[a] * fator[a] : soma[a] / reps;
+                anterior[a] = media;
+                printf("%-11s n=%-8d %-16s %14.3f ms ", nome_tipo((TipoVetor)t), n, ALGORITMOS[a].nome, media);
+                if (fator[a]) printf("(estimado)\n"); else printf("(media de %d)\n", reps);
+                fprintf(f, "%s  {\"algoritmo\":\"%s\",\"tipo\":\"%s\",\"n\":%d,\"ms\":%.4f,\"repeticoes\":%d%s}",
+                        primeiro ? "" : ",\n", ALGORITMOS[a].nome, nome_tipo((TipoVetor)t), n, media,
+                        fator[a] ? 0 : reps, fator[a] ? ",\"estimado\":true" : "");
                 primeiro = 0;
             }
             fflush(stdout);

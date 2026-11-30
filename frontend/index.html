@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Posto Florestal · Relatório</title>
+<title>Trabalho de Estrutura de Dados I</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -11,14 +11,14 @@
 <canvas class="layer"></canvas><canvas class="cl"></canvas><canvas class="layer"></canvas><canvas class="layer"></canvas><canvas class="layer"></canvas>
 <div id="glass"></div><canvas id="rain"></canvas><div id="flash"></div><div id="ground"></div><div id="prog"></div>
 
-<div id="start"><div><h1>Posto <span>Florestal</span></h1><p>▶ PRESS START</p></div></div>
+<div id="start"><div><h1>Bem-<span>Vindo</span></h1><p>▶ Continue</p></div></div>
 
 <nav>
   <b>Trabalho de Estrutura de Dados I</b>
   <div class="lk"><a href="#codigo" class="on">Código</a><a href="#relatorio">Relatório</a><a href="#conclusao">Conclusão</a></div>
   <div id="pl">
     <img id="cap" alt="" src="">
-    <div id="inf"><span id="np">Clique em Press Start</span><small id="au">Tocando agora</small></div>
+    <div id="inf"><span id="np">Clique em Continue</span><small id="au">Tocando agora</small></div>
     <button id="prev" title="Anterior"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6L18 18V6z"/></svg></button>
     <button id="mus" title="Tocar / pausar"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
     <button id="next" title="Próxima"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
@@ -80,7 +80,7 @@
     <p>O <b>selection sort</b> faz sempre cerca de n²/2 comparações, mesmo com o vetor já ordenado, e no máximo n−1 trocas. O <b>insertion sort</b> se adapta aos dados: no vetor crescente cada elemento é comparado uma só vez (O(n)), e no decrescente cada um percorre toda a parte já ordenada, que é o pior caso. O <b>bubble sort</b> com parada antecipada termina em uma passada quando não há trocas (O(n)), mas no vetor decrescente faz cerca de n²/2 trocas.</p>
     <p>Olhando o <b>programa como um todo</b>, gerar, copiar e conferir o vetor custam O(n) cada, então quem manda no tempo é a ordenação: O(n²) no pior caso.</p></div>
   <div class="card"><h3>4. Testes executados</h3>
-    <p class="nota">Rodamos todos os testes na mesma máquina, com o computador parado e sem outros programas abertos, para nada atrapalhar as medições. Máquina: <b>[preencha: processador, memória RAM e sistema operacional]</b>. Compilamos com <code>gcc main.c -o ordenacao</code>, sem otimizações (no Windows o executável se chama <code>ordenacao.exe</code>). Os tempos estão em milissegundos. As linhas com * são <b>estimativas</b>: com 1.000.000 de elementos os algoritmos quadráticos levam dezenas de minutos, então calculamos esses valores a partir dos testes de 100.000. Para medir de verdade, basta rodar <code>ordenacao --benchmark 1000000</code> e trocar o <code>resultados.json</code>.</p>
+    <p class="nota">Rodamos todos os testes na mesma máquina, com o computador parado e sem outros programas abertos, para nada atrapalhar as medições. Máquina: <b>[preencha: processador, memória RAM e sistema operacional]</b>. Compilamos com <code>gcc main.c -o ordenacao</code>, sem otimizações (no Windows o executável se chama <code>ordenacao.exe</code>). Os tempos estão em milissegundos. As linhas com * são <b>estimativas</b>: com 1.000.000 de elementos os algoritmos quadráticos levam dezenas de minutos, então calculamos esses valores a partir dos testes de 100.000. Para medir de verdade, é só rodar <code>ordenacao --benchmark 1000000 --completo</code> (leva muitas horas) e trocar o <code>resultados.json</code>.</p>
     <h3 class="sub3">Vetor aleatório</h3><div class="cht"><canvas id="g-aleatorio"></canvas></div><div class="tw" id="t-aleatorio"></div>
     <h3 class="sub3">Vetor crescente</h3><div class="cht"><canvas id="g-crescente"></canvas></div><div class="tw" id="t-crescente"></div>
     <h3 class="sub3">Vetor decrescente</h3><div class="cht"><canvas id="g-decrescente"></canvas></div><div class="tw" id="t-decrescente"></div>
