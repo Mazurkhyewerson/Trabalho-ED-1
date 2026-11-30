@@ -32,11 +32,10 @@ static void menu(void) {
         opcao = ler_inteiro("Opcao: ");
 
         if (opcao >= 1 && opcao <= 3) {
-            int n = ler_inteiro("Tamanho do vetor (100, 1000, 10000, ...): ");
-            if (n > 0) executar_teste((TipoVetor)opcao, n);
-            else printf("Tamanho invalido.\n");
+            int n = ler_inteiro("Tamanho do vetor (de 1 ate 1000000): ");
+            executar_teste((TipoVetor)opcao, n);    /* a função confere o limite de tamanho */
         } else if (opcao == 4) {
-            executar_benchmark(ler_inteiro("Tamanho maximo (ex.: 100000): "), "resultados.json");
+            executar_benchmark(ler_inteiro("Tamanho maximo (ex.: 100000, ate 1000000): "), "resultados.json");
         }
     } while (opcao != 0);
 }
@@ -53,7 +52,7 @@ int main(int argc, char **argv) {
 
     if (argc >= 2 && strcmp(argv[1], "--benchmark") == 0) {
         executar_benchmark(argc > 2 ? atoi(argv[2]) : 100000, "resultados.json");
-    } else if (argc == 3 && tipo_do_texto(argv[1]) && atoi(argv[2]) > 0) {
+    } else if (argc == 3 && tipo_do_texto(argv[1])) {
         executar_teste((TipoVetor)tipo_do_texto(argv[1]), atoi(argv[2]));
     } else {
         menu();

@@ -8,13 +8,13 @@
 #include "sort.h"
 #include "tempo.h"
 
-/* Tamanhos exigidos no enunciado */
+/* Tamanhos solicitados no trabalho */
 #define NUM_TAMANHOS 5
 static const int TAMANHOS[NUM_TAMANHOS] = { 100, 1000, 10000, 100000, 1000000 };
 
 /* Cronometra UMA ordenação. Restaura o vetor a partir do backup (para que todos os
  * algoritmos ordenem exatamente os mesmos dados) e mede apenas a chamada da função,
- * do início ao término, como pede o enunciado. */
+ * do início ao término, assim como solicitado no trabalho. */
 static double cronometrar(FuncaoOrdenacao ordenar, const int *backup, int *trabalho, int n) {
     copiar(trabalho, backup, n);                /* restaura o vetor original */
     double inicio = agora_ms();
@@ -29,6 +29,10 @@ static double cronometrar(FuncaoOrdenacao ordenar, const int *backup, int *traba
 
 /* Teste único: gera o vetor, guarda o backup e roda os 3 algoritmos mostrando o tempo */
 static void executar_teste(TipoVetor tipo, int n) {
+    if (n < 1 || n > TAMANHO_MAXIMO) {          /* recusa tamanhos fora do limite */
+        printf("Tamanho invalido: use de 1 ate %d elementos.\n", TAMANHO_MAXIMO);
+        return;
+    }
     int *backup = criar_vetor(n);               /* cópia intacta do vetor gerado */
     int *trabalho = criar_vetor(n);             /* vetor que de fato é ordenado */
     preencher(backup, n, tipo);
@@ -50,6 +54,7 @@ static int repeticoes(int n) {
 /* Benchmark completo: 3 tipos x tamanhos (até max_n) x 3 algoritmos.
  * Grava as médias em um arquivo JSON, que o site usa para desenhar os gráficos. */
 static void executar_benchmark(int max_n, const char *arquivo) {
+    if (max_n > TAMANHO_MAXIMO) max_n = TAMANHO_MAXIMO;   /* nunca passa de 1.000.000 */
     FILE *f = fopen(arquivo, "w");
     if (f == NULL) { perror("Nao foi possivel criar o arquivo"); return; }
     fprintf(f, "[\n");

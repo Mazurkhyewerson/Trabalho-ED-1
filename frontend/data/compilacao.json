@@ -2,7 +2,7 @@
  "files": [
   {
    "nome": "main.c",
-   "linhas": 62,
+   "linhas": 61,
    "cor": "#10f08a",
    "desc": "Menu, leitura de argumentos e ponto de entrada"
   },
@@ -14,7 +14,7 @@
   },
   {
    "nome": "vetor.h",
-   "linhas": 57,
+   "linhas": 60,
    "cor": "#ffd166",
    "desc": "Criação, preenchimento e cópia dos vetores"
   },
@@ -26,7 +26,7 @@
   },
   {
    "nome": "benchmark.h",
-   "linhas": 88,
+   "linhas": 93,
    "cor": "#c792ff",
    "desc": "Testes e benchmark completo"
   }
@@ -36,29 +36,29 @@
    "icone": "C",
    "nome": "Fontes",
    "cmd": "1 arquivo .c + 4 bibliotecas .h",
-   "rotulo": "310 linhas",
-   "saida": "Arquivos-fonte do projeto:\n\n  main.c        62 linhas  Menu, leitura de argumentos e ponto de entrada\n  sort.h        75 linhas  Selection, insertion e bubble sort\n  vetor.h       57 linhas  Criação, preenchimento e cópia dos vetores\n  tempo.h       28 linhas  Cronômetro em milissegundos\n  benchmark.h   88 linhas  Testes e benchmark completo\n\nTotal: 310 linhas de C."
+   "rotulo": "317 linhas",
+   "saida": "Arquivos-fonte do projeto:\n\n  main.c        61 linhas  Menu, leitura de argumentos e ponto de entrada\n  sort.h        75 linhas  Selection, insertion e bubble sort\n  vetor.h       60 linhas  Criação, preenchimento e cópia dos vetores\n  tempo.h       28 linhas  Cronômetro em milissegundos\n  benchmark.h   93 linhas  Testes e benchmark completo\n\nTotal: 317 linhas de C."
   },
   {
    "icone": "#",
    "nome": "Pré-processador",
    "cmd": "gcc -E main.c -o main.i",
-   "rotulo": "1411 linhas",
-   "saida": "main.i gerado: 1411 linhas.\nOs #include foram substituídos pelo conteúdo dos arquivos\n(stdio.h, stdlib.h, string.h, time.h, sort.h, vetor.h...) e os\ncomentários foram removidos. Final do arquivo:\n\nstatic void trocar(int *a, int *b) {\n    int t = *a;\n    *a = *b;\n    *b = t;\n}\nstatic void selection_sort(int *v, int n) {\n    for (int i = 0; i < n - 1; i++) {\n        int menor = i;\n        for (int j = i + 1; j < n; j++)\n            if (v[j] < v[menor]) menor = j;\n        if (menor != i) trocar(&v[i], &v[menor]);\n    }\n}\nstatic void insertion_sort(int *v, int n) {\n    for (int i = 1; i < n; i++) {\n        int chave = v[i];\n        int j = i - 1;\n        while (j >= 0 && v[j] > chave) {\n            v[j + 1] = v[j];\n            j--;\n        }\n        v[j + 1] = chave;"
+   "rotulo": "1415 linhas",
+   "saida": "main.i gerado: 1415 linhas.\nOs #include foram substituídos pelo conteúdo dos arquivos\n(stdio.h, stdlib.h, string.h, time.h, sort.h, vetor.h...) e os\ncomentários foram removidos. Final do arquivo:\n\nstatic void trocar(int *a, int *b) {\n    int t = *a;\n    *a = *b;\n    *b = t;\n}\nstatic void selection_sort(int *v, int n) {\n    for (int i = 0; i < n - 1; i++) {\n        int menor = i;\n        for (int j = i + 1; j < n; j++)\n            if (v[j] < v[menor]) menor = j;\n        if (menor != i) trocar(&v[i], &v[menor]);\n    }\n}\nstatic void insertion_sort(int *v, int n) {\n    for (int i = 1; i < n; i++) {\n        int chave = v[i];\n        int j = i - 1;\n        while (j >= 0 && v[j] > chave) {\n            v[j + 1] = v[j];\n            j--;\n        }\n        v[j + 1] = chave;"
   },
   {
    "icone": "⚙",
    "nome": "Compilador",
    "cmd": "gcc -S main.c -o main.s",
-   "rotulo": "1307 linhas asm",
-   "saida": "main.s gerado: 1307 linhas de Assembly (x86-64).\nTrecho da função bubble_sort:\n\nbubble_sort:\n.LFB10:\n  endbr64\n  pushq  %rbp\n  movq  %rsp, %rbp\n  subq  $32, %rsp\n  movq  %rdi, -24(%rbp)\n  movl  %esi, -28(%rbp)\n  movl  $0, -12(%rbp)\n  jmp  .L42\n.L48:\n  movl  $0, -8(%rbp)\n  movl  $0, -4(%rbp)\n  jmp  .L43\n.L45:\n  movl  -4(%rbp), %eax\n  cltq\n  leaq  0(,%rax,4), %rdx\n  movq  -24(%rbp), %rax\n  addq  %rdx, %rax\n  movl  (%rax), %edx\n  movl  -4(%rbp), %eax\n  cltq\n  addq  $1, %rax\n  leaq  0(,%rax,4), %rcx\n  movq  -24(%rbp), %rax\n  addq  %rcx, %rax\n  movl  (%rax), %eax\n  cmpl  %eax, %edx\n  jle  .L44\n  movl  -4(%rbp), %eax"
+   "rotulo": "1310 linhas asm",
+   "saida": "main.s gerado: 1310 linhas de Assembly (x86-64).\nTrecho da função bubble_sort:\n\nbubble_sort:\n.LFB10:\n  endbr64\n  pushq  %rbp\n  movq  %rsp, %rbp\n  subq  $32, %rsp\n  movq  %rdi, -24(%rbp)\n  movl  %esi, -28(%rbp)\n  movl  $0, -12(%rbp)\n  jmp  .L42\n.L48:\n  movl  $0, -8(%rbp)\n  movl  $0, -4(%rbp)\n  jmp  .L43\n.L45:\n  movl  -4(%rbp), %eax\n  cltq\n  leaq  0(,%rax,4), %rdx\n  movq  -24(%rbp), %rax\n  addq  %rdx, %rax\n  movl  (%rax), %edx\n  movl  -4(%rbp), %eax\n  cltq\n  addq  $1, %rax\n  leaq  0(,%rax,4), %rcx\n  movq  -24(%rbp), %rax\n  addq  %rcx, %rax\n  movl  (%rax), %eax\n  cmpl  %eax, %edx\n  jle  .L44\n  movl  -4(%rbp), %eax"
   },
   {
    "icone": "01",
    "nome": "Assembler",
    "cmd": "gcc -c main.c -o main.o",
-   "rotulo": "10080 bytes",
-   "saida": "main.o gerado: 10080 bytes de código objeto.\nEndereço, bytes (opcodes) e instrução de bubble_sort:\n\n435  f3 0f 1e fa            endbr64\n439  55                     push   rbp\n43a  48 89 e5               mov    rbp,rsp\n43d  48 83 ec 20            sub    rsp,0x20\n441  48 89 7d e8            mov    QWORD PTR [rbp-0x18],rdi\n445  89 75 e4               mov    DWORD PTR [rbp-0x1c],esi\n448  c7 45 f4 00 00 00 00   mov    DWORD PTR [rbp-0xc],0x0\n44f  e9 a2 00 00 00         jmp    4f6 <bubble_sort+0xc1>\n454  c7 45 f8 00 00 00 00   mov    DWORD PTR [rbp-0x8],0x0\n45b  c7 45 fc 00 00 00 00   mov    DWORD PTR [rbp-0x4],0x0\n462  eb 76                  jmp    4da <bubble_sort+0xa5>\n464  8b 45 fc               mov    eax,DWORD PTR [rbp-0x4]\n467  48 98                  cdqe\n469  48 8d 14 85 00 00 00   lea    rdx,[rax*4+0x0]\n470  00 \n471  48 8b 45 e8            mov    rax,QWORD PTR [rbp-0x18]\n475  48 01 d0               add    rax,rdx\n478  8b 10                  mov    edx,DWORD PTR [rax]\n47a  8b 45 fc               mov    eax,DWORD PTR [rbp-0x4]\n47d  48 98                  cdqe\n47f  48 83 c0 01            add    rax,0x1"
+   "rotulo": "10088 bytes",
+   "saida": "main.o gerado: 10088 bytes de código objeto.\nEndereço, bytes (opcodes) e instrução de bubble_sort:\n\n435  f3 0f 1e fa            endbr64\n439  55                     push   rbp\n43a  48 89 e5               mov    rbp,rsp\n43d  48 83 ec 20            sub    rsp,0x20\n441  48 89 7d e8            mov    QWORD PTR [rbp-0x18],rdi\n445  89 75 e4               mov    DWORD PTR [rbp-0x1c],esi\n448  c7 45 f4 00 00 00 00   mov    DWORD PTR [rbp-0xc],0x0\n44f  e9 a2 00 00 00         jmp    4f6 <bubble_sort+0xc1>\n454  c7 45 f8 00 00 00 00   mov    DWORD PTR [rbp-0x8],0x0\n45b  c7 45 fc 00 00 00 00   mov    DWORD PTR [rbp-0x4],0x0\n462  eb 76                  jmp    4da <bubble_sort+0xa5>\n464  8b 45 fc               mov    eax,DWORD PTR [rbp-0x4]\n467  48 98                  cdqe\n469  48 8d 14 85 00 00 00   lea    rdx,[rax*4+0x0]\n470  00 \n471  48 8b 45 e8            mov    rax,QWORD PTR [rbp-0x18]\n475  48 01 d0               add    rax,rdx\n478  8b 10                  mov    edx,DWORD PTR [rax]\n47a  8b 45 fc               mov    eax,DWORD PTR [rbp-0x4]\n47d  48 98                  cdqe\n47f  48 83 c0 01            add    rax,0x1"
   },
   {
    "icone": "🔗",
@@ -70,10 +70,10 @@
   {
    "icone": "▶",
    "nome": "Executável",
-   "cmd": "./ordenacao aleatorio 10000",
+   "cmd": ".\\ordenacao.exe aleatorio 10000",
    "rotulo": "pronto!",
-   "saida": "$ ./ordenacao aleatorio 10000\nVetor aleatorio com 10000 elementos\nselection sort           41.529 ms\ninsertion sort           26.700 ms\nbubble sort             121.155 ms\n\n[processo finalizado com código 0]"
+   "saida": "PS> .\\ordenacao.exe aleatorio 10000\n\nVetor aleatorio com 10000 elementos\nselection sort          592.509 ms\ninsertion sort          275.959 ms\nbubble sort            1890.823 ms\n\n[processo finalizado com código 0]"
   }
  ],
- "comando": "gcc -Wall -Wextra main.c -o ordenacao"
+ "comando": "gcc main.c -o ordenacao"
 }

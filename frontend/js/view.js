@@ -92,12 +92,17 @@ let ult=performance.now();
     o.sq*=.88;
     o.el.style.transform=`translate(${o.x}px,${o.y}px) scale(${(o.vx>0?-1:1)*(1+o.sq*.16)},${1-o.sq*.22})`}
   requestAnimationFrame(fisica)})(performance.now());
-const nomeFaixa=t=>{$('#np').textContent=t},botaoMusica=on=>{$('#mus').textContent=on?'♪ Música':'✕ mudo'},fecharInicio=()=>$('#start').remove();
+const IC={play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>'};
+const botaoMusica=on=>{$('#mus').innerHTML=on?IC.pause:IC.play};
+function faixa(t,a,id){const np=$('#np');np.textContent=t;$('#au').textContent=a||'YouTube';if(id)$('#cap').src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';
+  requestAnimationFrame(()=>{const d=np.scrollWidth-$('#inf').clientWidth;np.classList.toggle('mq',d>0);np.style.setProperty('--d',-d+'px')})}
+const progresso=(c,d)=>{$('#bi').style.width=d?(100*c/d)+'%':'0'};
+const fecharInicio=()=>$('#start').remove();
 function efeitos(){
   const pg=$('#prog');addEventListener('scroll',()=>{pg.style.transform=`scaleX(${scrollY/Math.max(1,document.body.scrollHeight-innerHeight)})`},{passive:true});
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll('.tag,h1,h2,.sub,.card,.pipe,.win').forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i%6)*.08+'s');io.observe(el)});
   document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
   const fl=()=>{const f=$('#flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');setTimeout(fl,12000+Math.random()*20000)};setTimeout(fl,6000)}
-return{efeitos,iniciarFundo,menuAtivo,desenharPipeline,mostrarCodigo,abas,comando,resetEtapas,marcarEtapa,status,titulo,digitar,addPokemon,nomeFaixa,botaoMusica,fecharInicio};
+return{efeitos,iniciarFundo,menuAtivo,desenharPipeline,mostrarCodigo,abas,comando,resetEtapas,marcarEtapa,status,titulo,digitar,addPokemon,faixa,progresso,botaoMusica,fecharInicio};
 })();
