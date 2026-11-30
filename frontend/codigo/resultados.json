@@ -1,0 +1,13 @@
+[
+  {"algoritmo":"selection sort","tipo":"aleatorio","n":100,"ms":0.0260,"repeticoes":10},
+  {"algoritmo":"insertion sort","tipo":"aleatorio","n":100,"ms":0.0181,"repeticoes":10},
+  {"algoritmo":"bubble sort","tipo":"aleatorio","n":100,"ms":0.0509,"repeticoes":10},
+  {"algoritmo":"selection sort","tipo":"aleatorio","n":1000,"ms":3.3669,"repeticoes":10},
+  {"algoritmo":"insertion sort","tipo":"aleatorio","n":1000,"ms":2.6942,"repeticoes":10},
+  {"algoritmo":"bubble sort","tipo":"aleatorio","n":1000,"ms":7.0849,"repeticoes":10},
+  {"algoritmo":"selection sort","tipo":"aleatorio","n":10000,"ms":347.4354,"repeticoes":3},
+  {"algoritmo":"insertion sort","tipo":"aleatorio","n":10000,"ms":208.2478,"repeticoes":3},
+  {"algoritmo":"bubble sort","tipo":"aleatorio","n":10000,"ms":1188.3493,"repeticoes":3},
+  {"algoritmo":"selection sort","tipo":"aleatorio","n":100000,"ms":36508.7031,"repeticoes":1},
+  {"algoritmo":"insertion sort","tipo":"aleatorio","n":100000,"ms":18413.4086,"repeticoes":1},
+  {"algoritmo":"bubble sort","tipo":"aleatorio","n":100000,"ms":104064.6899,"repeticoes":1}

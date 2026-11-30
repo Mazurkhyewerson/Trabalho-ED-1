@@ -1,326 +1,38 @@
 [
- {
-  "algoritmo": "selection sort",
-  "tipo": "aleatorio",
-  "n": 100,
-  "ms": 0.0112,
-  "repeticoes": 10
- },
- {
-  "algoritmo": "insertion sort",
-  "tipo": "aleatorio",
-  "n": 100,
-  "ms": 0.0037,
-  "repeticoes": 10
- },
- {
-  "algoritmo": "bubble sort",
-  "tipo": "aleatorio",
-  "n": 100,
-  "ms": 0.0197,
-  "repeticoes": 10
- },
- {
-  "algoritmo": "selection sort",
-  "tipo": "aleatorio",
-  "n": 1000,
-  "ms": 0.4879,
-  "repeticoes": 10
- },
- {
-  "algoritmo": "insertion sort",
-  "tipo": "aleatorio",
-  "n": 1000,
-  "ms": 0.3021,
-  "repeticoes": 10
- },
- {
-  "algoritmo": "bubble sort",
-  "tipo": "aleatorio",
-  "n": 1000,
-  "ms": 1.2771,
-  "repeticoes": 10
- },
- {
-  "algoritmo": "selection sort",
-  "tipo": "aleatorio",
-  "n": 10000,
-  "ms": 43.1066,
-  "repeticoes": 3
- },
- {
-  "algoritmo": "insertion sort",
-  "tipo": "aleatorio",
-  "n": 10000,
-  "ms": 27.5194,
-  "repeticoes": 3
- },
- {
-  "algoritmo": "bubble sort",
-  "tipo": "aleatorio",
-  "n": 10000,
-  "ms": 124.8946,
-  "repeticoes": 3
- },
- {
-  "algoritmo": "selection sort",
-  "tipo": "aleatorio",
-  "n": 100000,
-  "ms": 4174.1573,
-  "repeticoes": 1
- },
- {
-  "algoritmo": "insertion sort",
-  "tipo": "aleatorio",
-  "n": 100000,
-  "ms": 2780.715,
-  "repeticoes": 1
- },
- {
-  "algoritmo": "bubble sort",
-  "tipo": "aleatorio",
-  "n": 100000,
-  "ms": 19570.2068,
-  "repeticoes": 1
- },
- {
-  "algoritmo": "selection sort",
-  "tipo": "crescente",
-  "n": 100,
-  "ms": 0.007,
-  "repeticoes": 10
- },
- {
-  "algoritmo": "insertion sort",
-  "tipo": "crescente",
-  "n": 100,
-  "ms": 0.0002,
-  "repeticoes": 10
- },
- {
-  "algoritmo": "bubble sort",
-  "tipo": "crescente",
-  "n": 100,
-  "ms": 0.0001,
-  "repeticoes": 10
- },
- {
-  "algoritmo": "selection sort",
-  "tipo": "crescente",
-  "n": 1000,
-  "ms": 0.4289,
-  "repeticoes": 10
- },
- {
-  "algoritmo": "insertion sort",
-  "tipo": "crescente",
-  "n": 1000,
-  "ms": 0.0019,
-  "repeticoes": 10
- },
- {
-  "algoritmo": "bubble sort",
-  "tipo": "crescente",
-  "n": 1000,
-  "ms": 0.001,
-  "repeticoes": 10
- },
- {
-  "algoritmo": "selection sort",
-  "tipo": "crescente",
-  "n": 10000,
-  "ms": 41.818,
-  "repeticoes": 3
- },
- {
-  "algoritmo": "insertion sort",
-  "tipo": "crescente",
-  "n": 10000,
-  "ms": 0.0155,
-  "repeticoes": 3
- },
- {
-  "algoritmo": "bubble sort",
-  "tipo": "crescente",
-  "n": 10000,
-  "ms": 0.0089,
-  "repeticoes": 3
- },
- {
-  "algoritmo": "selection sort",
-  "tipo": "crescente",
-  "n": 100000,
-  "ms": 4370.4689,
-  "repeticoes": 1
- },
- {
-  "algoritmo": "insertion sort",
-  "tipo": "crescente",
-  "n": 100000,
-  "ms": 0.1712,
-  "repeticoes": 1
- },
- {
-  "algoritmo": "bubble sort",
-  "tipo": "crescente",
-  "n": 100000,
-  "ms": 0.0893,
-  "repeticoes": 1
- },
- {
-  "algoritmo": "selection sort",
-  "tipo": "decrescente",
-  "n": 100,
-  "ms": 0.0057,
-  "repeticoes": 10
- },
- {
-  "algoritmo": "insertion sort",
-  "tipo": "decrescente",
-  "n": 100,
-  "ms": 0.0057,
-  "repeticoes": 10
- },
- {
-  "algoritmo": "bubble sort",
-  "tipo": "decrescente",
-  "n": 100,
-  "ms": 0.0126,
-  "repeticoes": 10
- },
- {
-  "algoritmo": "selection sort",
-  "tipo": "decrescente",
-  "n": 1000,
-  "ms": 0.4477,
-  "repeticoes": 10
- },
- {
-  "algoritmo": "insertion sort",
-  "tipo": "decrescente",
-  "n": 1000,
-  "ms": 0.5761,
-  "repeticoes": 10
- },
- {
-  "algoritmo": "bubble sort",
-  "tipo": "decrescente",
-  "n": 1000,
-  "ms": 1.2064,
-  "repeticoes": 10
- },
- {
-  "algoritmo": "selection sort",
-  "tipo": "decrescente",
-  "n": 10000,
-  "ms": 47.8081,
-  "repeticoes": 3
- },
- {
-  "algoritmo": "insertion sort",
-  "tipo": "decrescente",
-  "n": 10000,
-  "ms": 56.5864,
-  "repeticoes": 3
- },
- {
-  "algoritmo": "bubble sort",
-  "tipo": "decrescente",
-  "n": 10000,
-  "ms": 133.0103,
-  "repeticoes": 3
- },
- {
-  "algoritmo": "selection sort",
-  "tipo": "decrescente",
-  "n": 100000,
-  "ms": 4354.3363,
-  "repeticoes": 1
- },
- {
-  "algoritmo": "insertion sort",
-  "tipo": "decrescente",
-  "n": 100000,
-  "ms": 5508.121,
-  "repeticoes": 1
- },
- {
-  "algoritmo": "bubble sort",
-  "tipo": "decrescente",
-  "n": 100000,
-  "ms": 11977.3374,
-  "repeticoes": 1
- },
- {
-  "algoritmo": "selection sort",
-  "tipo": "aleatorio",
-  "n": 1000000,
-  "ms": 417415.73,
-  "repeticoes": 0,
-  "estimado": true
- },
- {
-  "algoritmo": "insertion sort",
-  "tipo": "aleatorio",
-  "n": 1000000,
-  "ms": 278071.5,
-  "repeticoes": 0,
-  "estimado": true
- },
- {
-  "algoritmo": "bubble sort",
-  "tipo": "aleatorio",
-  "n": 1000000,
-  "ms": 1957020.68,
-  "repeticoes": 0,
-  "estimado": true
- },
- {
-  "algoritmo": "selection sort",
-  "tipo": "crescente",
-  "n": 1000000,
-  "ms": 437046.89,
-  "repeticoes": 0,
-  "estimado": true
- },
- {
-  "algoritmo": "insertion sort",
-  "tipo": "crescente",
-  "n": 1000000,
-  "ms": 1.712,
-  "repeticoes": 0,
-  "estimado": true
- },
- {
-  "algoritmo": "bubble sort",
-  "tipo": "crescente",
-  "n": 1000000,
-  "ms": 0.893,
-  "repeticoes": 0,
-  "estimado": true
- },
- {
-  "algoritmo": "selection sort",
-  "tipo": "decrescente",
-  "n": 1000000,
-  "ms": 435433.63,
-  "repeticoes": 0,
-  "estimado": true
- },
- {
-  "algoritmo": "insertion sort",
-  "tipo": "decrescente",
-  "n": 1000000,
-  "ms": 550812.1,
-  "repeticoes": 0,
-  "estimado": true
- },
- {
-  "algoritmo": "bubble sort",
-  "tipo": "decrescente",
-  "n": 1000000,
-  "ms": 1197733.74,
-  "repeticoes": 0,
-  "estimado": true
- }
+  {"algoritmo":"selection sort","tipo":"aleatorio","n":100,"ms":0.0476,"repeticoes":10},
+  {"algoritmo":"insertion sort","tipo":"aleatorio","n":100,"ms":0.0239,"repeticoes":10},
+  {"algoritmo":"bubble sort","tipo":"aleatorio","n":100,"ms":0.0915,"repeticoes":10},
+  {"algoritmo":"selection sort","tipo":"aleatorio","n":1000,"ms":7.7314,"repeticoes":10},
+  {"algoritmo":"insertion sort","tipo":"aleatorio","n":1000,"ms":3.1801,"repeticoes":10},
+  {"algoritmo":"bubble sort","tipo":"aleatorio","n":1000,"ms":14.9419,"repeticoes":10},
+  {"algoritmo":"selection sort","tipo":"aleatorio","n":10000,"ms":590.1864,"repeticoes":3},
+  {"algoritmo":"insertion sort","tipo":"aleatorio","n":10000,"ms":427.6430,"repeticoes":3},
+  {"algoritmo":"bubble sort","tipo":"aleatorio","n":10000,"ms":1923.2123,"repeticoes":3},
+  {"algoritmo":"selection sort","tipo":"aleatorio","n":100000,"ms":39919.0281,"repeticoes":1},
+  {"algoritmo":"insertion sort","tipo":"aleatorio","n":100000,"ms":25964.7027,"repeticoes":1},
+  {"algoritmo":"bubble sort","tipo":"aleatorio","n":100000,"ms":154690.8162,"repeticoes":1},
+  {"algoritmo":"selection sort","tipo":"crescente","n":100,"ms":0.0311,"repeticoes":10},
+  {"algoritmo":"insertion sort","tipo":"crescente","n":100,"ms":0.0011,"repeticoes":10},
+  {"algoritmo":"bubble sort","tipo":"crescente","n":100,"ms":0.0007,"repeticoes":10},
+  {"algoritmo":"selection sort","tipo":"crescente","n":1000,"ms":17.2737,"repeticoes":10},
+  {"algoritmo":"insertion sort","tipo":"crescente","n":1000,"ms":0.0217,"repeticoes":10},
+  {"algoritmo":"bubble sort","tipo":"crescente","n":1000,"ms":0.0147,"repeticoes":10},
+  {"algoritmo":"selection sort","tipo":"crescente","n":10000,"ms":1302.3422,"repeticoes":3},
+  {"algoritmo":"insertion sort","tipo":"crescente","n":10000,"ms":0.2735,"repeticoes":3},
+  {"algoritmo":"bubble sort","tipo":"crescente","n":10000,"ms":0.1595,"repeticoes":3},
+  {"algoritmo":"selection sort","tipo":"crescente","n":100000,"ms":82556.4308,"repeticoes":1},
+  {"algoritmo":"insertion sort","tipo":"crescente","n":100000,"ms":0.5862,"repeticoes":1},
+  {"algoritmo":"bubble sort","tipo":"crescente","n":100000,"ms":0.3557,"repeticoes":1},
+  {"algoritmo":"selection sort","tipo":"decrescente","n":100,"ms":0.0226,"repeticoes":10},
+  {"algoritmo":"insertion sort","tipo":"decrescente","n":100,"ms":0.0233,"repeticoes":10},
+  {"algoritmo":"bubble sort","tipo":"decrescente","n":100,"ms":0.0540,"repeticoes":10},
+  {"algoritmo":"selection sort","tipo":"decrescente","n":1000,"ms":5.9325,"repeticoes":10},
+  {"algoritmo":"insertion sort","tipo":"decrescente","n":1000,"ms":9.9194,"repeticoes":10},
+  {"algoritmo":"bubble sort","tipo":"decrescente","n":1000,"ms":16.7078,"repeticoes":10},
+  {"algoritmo":"selection sort","tipo":"decrescente","n":10000,"ms":610.7632,"repeticoes":3},
+  {"algoritmo":"insertion sort","tipo":"decrescente","n":10000,"ms":742.6240,"repeticoes":3},
+  {"algoritmo":"bubble sort","tipo":"decrescente","n":10000,"ms":1512.1641,"repeticoes":3},
+  {"algoritmo":"selection sort","tipo":"decrescente","n":100000,"ms":44852.6449,"repeticoes":1},
+  {"algoritmo":"insertion sort","tipo":"decrescente","n":100000,"ms":39104.3167,"repeticoes":1},
+  {"algoritmo":"bubble sort","tipo":"decrescente","n":100000,"ms":79545.9178,"repeticoes":1}
 ]
