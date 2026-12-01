@@ -16,7 +16,7 @@
 
 
 /*
-  main.c - Comparando na pratica: selection sort, insertion sort e bubble sort.
+  main.c - Comparando | selection sort, insertion sort e bubble sort.
 
     Como compilar:
         gcc main.c -o ordenacao
