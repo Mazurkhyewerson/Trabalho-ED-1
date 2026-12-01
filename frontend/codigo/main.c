@@ -1,12 +1,29 @@
+
+                                                    ///     ///   ////////   ///   ///    ///  
+                                                   ////   ////   ///  ///   ///   ////   ///
+                                                  /// /// ///   ////////   ///   /// // ///
+                                                 ///     ///   ///  ///   ///   ///   ////
+
+                                               ///     ///   ////////   ///   ///    ///  
+                                              ////   ////   ///  ///   ///   ////   ///
+                                             /// /// ///   ////////   ///   /// // ///
+                                            ///     ///   ///  ///   ///   ///   ////
+
+                                          ///     ///   ////////   ///   ///    ///  
+                                         ////   ////   ///  ///   ///   ////   ///
+                                        /// /// ///   ////////   ///   /// // ///
+                                       ///     ///   ///  ///   ///   ///   ////
+
+
 /*
   main.c - Comparando na pratica: selection sort, insertion sort e bubble sort.
 
-  Como compilar:
-    gcc main.c -o ordenacao
-
-  Como usar:
-    ./ordenacao
-      Abre o menu para testar com calma.
+    Como compilar:
+        gcc main.c -o ordenacao
+ 
+    Como usar:
+        ./ordenacao
+        Abre o menu para testar com calma.
 
     ./ordenacao aleatorio 10000
       Roda um teste direto. Troque por "aleatorio", "crescente" ou "decrescente"
