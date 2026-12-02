@@ -5,10 +5,13 @@ async function listaDeVideos() {
     try {
       const url = `https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=${encodeURIComponent(pl)}&key=${encodeURIComponent(key)}`;
       const j = await (await fetch(url)).json();
-      const v = (j.items || []).map(i => i.contentDetails.videoId);
+      const v = (j.items || []).map((i) => i.contentDetails.videoId);
       if (v.length) return v;
     } catch (e) {}
   }
-  return (YT_VIDEOS || '').split(',').map(x => x.trim()).filter(Boolean);
+  return (YT_VIDEOS || "")
+    .split(",")
+    .map((x) => x.trim())
+    .filter(Boolean);
 }
 module.exports = { listaDeVideos };
