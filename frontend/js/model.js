@@ -62,6 +62,25 @@ App.Model = (() => {
       : ms.toLocaleString("pt-BR", {
           maximumFractionDigits: ms >= 100 ? 0 : ms < 0.01 ? 4 : 3,
         });
+  /* tempo em horas, minutos e segundos (abaixo de 1 segundo continua em milissegundos) */
+  const fmtTempo = (ms) => {
+    if (ms < 1000) return `${fmt(ms)} ms`;
+    if (ms < 60000)
+      return `${(ms / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 2 })} s`;
+    const t = Math.round(ms / 1000),
+      h = Math.floor(t / 3600),
+      min = Math.floor((t % 3600) / 60),
+      s = t % 60,
+      p = (x) => String(x).padStart(2, "0");
+    /* só mostra o que não é zero: "7 min 34 s", "10 min", "1 h 05 min" */
+    return [
+      h ? `${h} h` : "",
+      min || (h && s) ? `${h ? p(min) : min} min` : "",
+      s ? `${h || min ? p(s) : s} s` : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+  };
   const maiorReal = (t) =>
     Math.max(
       ...dados.filter((d) => d.tipo == t && !d.estimado).map((d) => d.n),
@@ -79,7 +98,7 @@ App.Model = (() => {
           .sort((x, y) => x.ms - y.ms);
       if (r.length == 3)
         out.push(
-          `<b>Vetor ${nome.toLowerCase()}</b> (n = ${N.toLocaleString("pt-BR")}): o mais rápido foi o ${r[0].a} (${fmt(r[0].ms)} ms) e o mais lento o ${r[2].a} (${fmt(r[2].ms)} ms), cerca de ${(r[2].ms / r[0].ms).toLocaleString("pt-BR", { maximumFractionDigits: r[2].ms / r[0].ms >= 100 ? 0 : 1 })}× mais lento.`,
+          `<b>Vetor ${nome.toLowerCase()}</b> (n = ${N.toLocaleString("pt-BR")}): o mais rápido foi o ${r[0].a} (${fmtTempo(r[0].ms)}) e o mais lento o ${r[2].a} (${fmtTempo(r[2].ms)}), cerca de ${(r[2].ms / r[0].ms).toLocaleString("pt-BR", { maximumFractionDigits: r[2].ms / r[0].ms >= 100 ? 0 : 1 })}× mais lento.`,
         );
     });
     const s = serie("aleatorio", "selection sort").filter((d) => !d.estimado),
@@ -130,6 +149,7 @@ App.Model = (() => {
     tamanhos,
     maiorReal,
     fmt,
+    fmtTempo,
     analise,
     track,
     sprite,

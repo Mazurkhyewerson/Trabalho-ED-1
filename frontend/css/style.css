@@ -1242,3 +1242,32 @@ footer {
     text-align: center;
   }
 }
+
+/* ===== textos mais visíveis (branco, como o do rodapé) ===== */
+.sub,
+.sub.long,
+.meta,
+.card p,
+.rep p,
+.rep li,
+.nota,
+.hint,
+.sw small,
+.ln .tm,
+.stats p,
+#au {
+  color: var(--tx);
+  opacity: 1;
+}
+.sub,
+.meta,
+.hint {
+  text-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.75),
+    0 0 18px rgba(0, 0, 0, 0.6);
+}
+
+/* capa do player: degradê verde enquanto a capa do vídeo não carrega */
+#cap {
+  background: linear-gradient(135deg, rgba(16, 240, 138, 0.35), #0b2a2e);
+}

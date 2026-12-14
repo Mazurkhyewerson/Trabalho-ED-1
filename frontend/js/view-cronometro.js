@@ -86,7 +86,7 @@ App.ViewCronometro = (() => {
         if (pr >= 1 && !ordem.includes(i)) ordem.push(i);
         $("#m" + i).innerHTML =
           pr >= 1
-            ? `<b>${ordem.indexOf(i) + 1}º</b> ${M.fmt(x.ms)} ms${x.estimado ? " *" : ""}`
+            ? `<b>${ordem.indexOf(i) + 1}º</b> ${M.fmtTempo(x.ms)}${x.estimado ? " *" : ""}`
             : fmtT(t);
       });
       if (t < mx) raf = requestAnimationFrame(q);

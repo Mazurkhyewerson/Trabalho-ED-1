@@ -12,13 +12,13 @@ App.ViewRelatorio = (() => {
     M.TIPOS.forEach(([k]) => {
       const ns = M.tamanhos();
       $("#t-" + k).innerHTML =
-        `<table class="t"><thead><tr><th>n</th>${M.ALGS.map((a) => `<th>${a} (ms)</th>`).join("")}</tr></thead><tbody>${ns
+        `<table class="t"><thead><tr><th>n</th>${M.ALGS.map((a) => `<th>${a}</th>`).join("")}</tr></thead><tbody>${ns
           .map(
             (n) =>
               `<tr><td>${n.toLocaleString("pt-BR")}</td>${M.ALGS.map((a) => {
                 const d = M.serie(k, a).find((x) => x.n == n);
                 return d
-                  ? `<td>${M.fmt(d.ms)}${d.estimado ? " *" : ""}</td>`
+                  ? `<td>${M.fmtTempo(d.ms)}${d.estimado ? " *" : ""}</td>`
                   : "<td>—</td>";
               }).join("")}</tr>`,
           )
@@ -49,10 +49,23 @@ App.ViewRelatorio = (() => {
     }
     Chart.defaults.color = "#9fc5b6";
     Chart.defaults.font.family = "Inter, sans-serif";
+    /* eixo do tempo: marcas em unidades redondas (ms, s, min, h), escritas em h/min/s */
+    const MARCAS = [
+      0.001, 0.01, 0.1, 1, 10, 100, 1000, 10000, 60000, 600000, 3600000,
+    ];
+    const eixoTempo = (t) => ({
+      ...eixo(t),
+      afterBuildTicks: (e) => {
+        e.ticks = MARCAS.filter((v) => v >= e.min && v <= e.max).map(
+          (value) => ({ value }),
+        );
+      },
+      ticks: { callback: (v) => M.fmtTempo(v) },
+    });
     const tip = {
       callbacks: {
         label: (c) =>
-          `${c.dataset.label}: ${M.fmt(c.raw.y !== undefined ? c.raw.y : c.raw)} ms${c.raw.est ? " (estimado)" : ""}`,
+          `${c.dataset.label}: ${M.fmtTempo(c.raw.y !== undefined ? c.raw.y : c.raw)}${c.raw.est ? " (estimado)" : ""}`,
       },
     };
     /* linhas: tamanho x tempo, escala logarítmica nos dois eixos (tracejado = estimado) */
@@ -80,7 +93,7 @@ App.ViewRelatorio = (() => {
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            scales: { x: eixo("Tamanho do vetor (n)"), y: eixo("Tempo (ms)") },
+            scales: { x: eixo("Tamanho do vetor (n)"), y: eixoTempo("Tempo") },
             plugins: { tooltip: tip },
           },
         }),
@@ -107,7 +120,7 @@ App.ViewRelatorio = (() => {
         responsive: true,
         maintainAspectRatio: false,
         scales: {
-          y: { ...eixo("Tempo (ms)"), min: 1e-3 },
+          y: { ...eixoTempo("Tempo"), min: 1e-3 },
           x: {
             grid: { display: false },
             title: {
@@ -125,5 +138,11 @@ App.ViewRelatorio = (() => {
       .map((t) => `<li>${t}</li>`)
       .join("");
   };
-  return { tabelas, graficos, analise };
+  /* nota sobre estimativas: só aparece se o resultados.json tiver valores estimados */
+  const notas = (M) => {
+    $("#nota-est").innerHTML = M.temEstimativa()
+      ? "As linhas com * são <b>estimativas</b>: com 1.000.000 de elementos os algoritmos quadráticos levam muitas horas, então calculamos esses valores a partir dos testes de 100.000. Para medir de verdade, é só rodar <code>ordenacao --benchmark 1000000 --completo</code> e trocar o <code>resultados.json</code>."
+      : "Todos os tamanhos, inclusive o de 1.000.000 de elementos, foram <b>medidos de verdade</b>, sem estimativas.";
+  };
+  return { tabelas, graficos, analise, notas };
 })();

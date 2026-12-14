@@ -37,10 +37,14 @@
         ><a href="#conclusao">Conclusão</a>
       </div>
       <div id="pl">
-        <img id="cap" alt="" src="" />
+        <img
+          id="cap"
+          alt=""
+          src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+        />
         <div id="inf">
-          <span id="np">Clique em Continue</span
-          ><small id="au">Tocando agora</small>
+          <span id="np">Música pausada</span
+          ><small id="au">Clique em ▶ para tocar</small>
         </div>
         <button id="prev" title="Anterior">
           <svg viewBox="0 0 24 24">
@@ -276,12 +280,9 @@ codigo/
             <b>[preencha: processador, memória RAM e sistema operacional]</b>.
             Compilamos com <code>gcc main.c -o ordenacao</code>, sem otimizações
             (no Windows o executável se chama <code>ordenacao.exe</code>). Os
-            tempos estão em milissegundos. As linhas com * são
-            <b>estimativas</b>: com 1.000.000 de elementos os algoritmos
-            quadráticos levam dezenas de minutos, então calculamos esses valores
-            a partir dos testes de 100.000. Para medir de verdade, é só rodar
-            <code>ordenacao --benchmark 1000000 --completo</code> (leva muitas
-            horas) e trocar o <code>resultados.json</code>.
+            tempos estão em horas, minutos e segundos (abaixo de 1 segundo,
+            aparecem em milissegundos).
+            <span id="nota-est"></span>
           </p>
           <h3 class="sub3">Vetor aleatório</h3>
           <div class="cht"><canvas id="g-aleatorio"></canvas></div>
@@ -300,15 +301,15 @@ codigo/
           <ul id="analise"></ul>
           <p>
             Nos gráficos usamos escala logarítmica nos dois eixos; nela, uma
-            reta inclinada indica crescimento quadrático. Percebemos que o
-            <b>selection sort</b> mantém tempos na mesma ordem de grandeza nos
-            três tipos de vetor, porque o número de comparações dele não depende
-            da ordem dos dados; a diferença que aparece entre eles vem de
-            detalhes do processador, não do algoritmo. Já o
-            <b>insertion sort</b> e o <b>bubble sort</b> aproveitam o vetor
-            crescente (ficam quase instantâneos) e sofrem no decrescente. No
-            vetor aleatório, o bubble sort foi o mais lento, por causa das
-            muitas trocas, e o insertion sort o mais rápido dos três.
+            reta inclinada indica crescimento quadrático. Pela teoria, o
+            <b>selection sort</b> tende a levar tempos parecidos nos três tipos
+            de vetor, porque o número de comparações dele não depende da ordem
+            dos dados. Já o <b>insertion sort</b> e o <b>bubble sort</b>
+            aproveitam o vetor crescente (ficam quase instantâneos) e sofrem no
+            decrescente. No vetor aleatório, esperamos o bubble sort como o mais
+            lento, por causa das muitas trocas, e o insertion sort como o mais
+            rápido dos três; as frases acima mostram o que de fato aconteceu nas
+            medições.
           </p>
         </div>
       </section>

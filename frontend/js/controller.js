@@ -34,6 +34,11 @@
         },
         onStateChange: (e) => {
           if (e.data == 0) go(1);
+          if (e.data == 5) {
+            /* vídeo carregado (pausado): já mostra o nome da faixa */
+            const d = e.target.getVideoData();
+            if (d && d.title) V.faixa(d.title, d.author, d.video_id);
+          }
           if (e.data == 1) {
             const d = yt.getVideoData();
             V.faixa(d.title, d.author, d.video_id);
@@ -55,16 +60,15 @@
     on = true;
     V.botaoMusica(true);
   }
-  $("#start").onclick = () => {
-    V.fecharInicio();
-    want = on = true;
-    if (yt && yt.playVideo) {
-      yt.setVolume(M.volume);
-      yt.playVideo();
-    }
-  };
+  /* a música começa pausada: só toca quando a pessoa clicar em ▶ */
+  $("#start").onclick = () => V.fecharInicio();
   $("#mus").onclick = () => {
-    if (!yt || !yt.playVideo) return;
+    if (!yt || !yt.playVideo) {
+      /* player ainda carregando: guarda o pedido e toca quando ficar pronto */
+      want = !want;
+      V.botaoMusica(want);
+      return;
+    }
     on ? yt.pauseVideo() : yt.playVideo();
     on = !on;
     V.botaoMusica(on);
@@ -129,6 +133,7 @@
       VR.tabelas(M);
       VR.graficos(M);
       VR.analise(M);
+      VR.notas(M);
     })
     .catch(() =>
       V.status("abra pelo servidor (npm start) para carregar os arquivos"),
